@@ -42,6 +42,7 @@ codeunit 50001 "Validate Tables"
                     end;
                 end;
     end;
+
     [EventSubscriber(ObjectType::Table, DataBase::"Gen. Journal Line", 'OnBeforeValidateEvent', 'Account No.', false, false)]
     local procedure OnBeforevalidateAccount(var Rec: Record "Gen. Journal Line")
     var
@@ -163,7 +164,7 @@ codeunit 50001 "Validate Tables"
                 end;
     end;
 
-    
+
 
     [EventSubscriber(ObjectType::Table, DataBase::"Purchase Header", 'OnBeforeValidateEvent', 'Buy-from Vendor No.', false, false)]
     local procedure OnBeforevalidateBuyfromvendorno(var Rec: Record "Purchase Header")
@@ -280,7 +281,7 @@ codeunit 50001 "Validate Tables"
                 //     Message('Please delete the First Session from Active Session Page');
                 //     Page.RunModal(Page::"Active Sessions", ActiveSession);
                 // end;
-                if ActiveSession."User ID" <> 'STFWH' then
+                if ((ActiveSession."User ID" <> 'STFWH') and (ActiveSession."User ID" <> 'STF21029')) then
                     IF ActiveSession.COUNT > 1 THEN Begin
                         ActiveSession1.Reset();
                         ActiveSession1.SetAscending("Session ID", True);

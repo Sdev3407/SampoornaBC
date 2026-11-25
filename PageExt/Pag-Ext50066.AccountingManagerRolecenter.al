@@ -38,12 +38,7 @@ pageextension 50066 "AccountingManagerRolecenter" extends "Accounting Manager Ro
                 Image = "Report";
                 RunObject = Report 50035;
             }
-            action("Product Wise Sale")
-            {
-                Applicationarea = All;
-                Image = "Report";
-                RunObject = Report 50018;
-            }
+            
             action("Item Wise Purchase Cost")
             {
                 Applicationarea = All;

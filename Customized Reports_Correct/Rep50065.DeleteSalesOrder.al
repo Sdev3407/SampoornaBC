@@ -15,6 +15,11 @@ report 50065 "Delete Sales Order"
 
             trigger OnAfterGetRecord()
             begin
+                If "Sales Header"."Shortcut Dimension 1 Code" = 'CATTLE' then begin
+                    Days := 4;
+                end else begin
+                    Days := 0;
+                end;
                 // Firstdate := CalcDate('-CM', WorkDate());
                 // if WorkDate() = CalcDate('-CM', WorkDate()) then begin
                 //     DeleteSH.RESET;
@@ -45,7 +50,7 @@ report 50065 "Delete Sales Order"
                 DeleteSH.SetRange("Shipped Not Invoiced", false);
                 // DeleteSH.SETFILTER(DeleteSH."Shortcut Dimension 2 Code",'<>%1','1011');
                 IF DeleteSH.FINDFIRST THEN BEGIN
-                    IF TODAY - DeleteSH."Order Date" > 4 THEN BEGIN
+                    IF TODAY - DeleteSH."Order Date" > Days THEN BEGIN
                         DeleteSL.RESET;
                         DeleteSL.SETRANGE(DeleteSL."Document No.", DeleteSH."No.");
                         IF DeleteSL.FINDSET THEN
@@ -85,7 +90,7 @@ report 50065 "Delete Sales Order"
                     DeleteSH.SetRange(DeleteSH."Shipped Not Invoiced", False);
                     //DeleteSH.SETFILTER(DeleteSH."Shortcut Dimension 2 Code",'<>%1','1011');
                     IF DeleteSH.FINDFIRST THEN BEGIN
-                        IF TODAY - DeleteSH."Order Date" > 4 THEN BEGIN
+                        IF TODAY - DeleteSH."Order Date" > Days THEN BEGIN
                             DeleteSL.RESET;
                             DeleteSL.SETRANGE(DeleteSL."Document No.", DeleteSH."No.");
                             IF DeleteSL.FINDSET THEN
@@ -138,6 +143,7 @@ report 50065 "Delete Sales Order"
         DeletedDocs: Code[1000];
         Text001: Label 'These Sale Order Document Deleted as per Rule %1.';
         Window: Dialog;
+        Days: Integer;
 
     local procedure CheckSalesPriceExp(CustomerPriceGroup: Code[30]; LocationCode: Code[30]; OrderDate: Date; DocNo: Code[20]): Boolean
     var
@@ -170,7 +176,7 @@ report 50065 "Delete Sales Order"
             UNTIL CheckSalesLine.NEXT = 0;
         END;
         IF Flag THEN BEGIN
-            IF TODAY - OrderDate > 4 THEN
+            IF TODAY - OrderDate > Days THEN
                 EXIT(TRUE)
             ELSE
                 EXIT(FALSE);

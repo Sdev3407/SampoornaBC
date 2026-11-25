@@ -858,7 +858,10 @@ report 50001 "Sales Invoice New-GST"
                             CGSTText := 'CGST %';
                             SGSTText := 'SGST %';
                             IGSTText := 'IGST %';
-                            TotalLine := 8;
+                            If CompanyInfo."SFPLCompany" = CompanyInfo."SFPLCompany"::Sampoorna then
+                                TotalLine := 8
+                            else
+                                TotalLine := 6;
                             LineCounter := 0;
                         end;
                     }
@@ -871,6 +874,7 @@ report 50001 "Sales Invoice New-GST"
 
                         trigger OnPreDataItem()
                         begin
+
                             Integer.SETRANGE(Number, 0, TotalLine - LineCounter); //Pru Gulshan
                         end;
                     }
