@@ -448,7 +448,7 @@ report 50001 "Sales Invoice New-GST"
                         DataItemLink = "Document No." = FIELD("No.");
                         DataItemLinkReference = "Sales Invoice Header";
                         DataItemTableView = SORTING("Document No.", "Line No.")
-                                            WHERE("No." = FILTER(<> 1301390),
+                                            WHERE("No." = FILTER(<> '1301390' & <> '312320'),
                                                   Type = FILTER(<> ' '),
                                                   Quantity = FILTER(<> 0));
                         column(Alt_Qty; "Sales Invoice Line"."Alternate Quantity")
@@ -858,10 +858,15 @@ report 50001 "Sales Invoice New-GST"
                             CGSTText := 'CGST %';
                             SGSTText := 'SGST %';
                             IGSTText := 'IGST %';
+
                             If CompanyInfo."SFPLCompany" = CompanyInfo."SFPLCompany"::Sampoorna then
                                 TotalLine := 8
-                            else
-                                TotalLine := 6;
+                            else begin
+                                if "Sales Invoice Header"."Invoice Type" = "Sales Invoice Header"."Invoice Type"::"Bill of Supply" then
+                                    TotalLine := 4
+                                else
+                                    TotalLine := 8;
+                            end;
                             LineCounter := 0;
                         end;
                     }
@@ -1123,7 +1128,10 @@ report 50001 "Sales Invoice New-GST"
                 SIL.RESET;
                 SIL.SETRANGE("Document No.", "No.");
                 SIL.SETRANGE(SIL.Type, SIL.Type::"G/L Account");
-                SIL.SETRANGE("No.", '1301390');
+                If CompanyInfo.SFPLCompany in [CompanyInfo.SFPLCompany::Sampoorna] then
+                    SIL.SETRANGE("No.", '1301390')
+                else
+                    SIL.SETRANGE("No.", '312320');
                 IF SIL.FINDFIRST THEN
                     RoundOffAmt := SIL."Line Amount";
 
@@ -1479,6 +1487,7 @@ report 50001 "Sales Invoice New-GST"
         VUserID: Text;
         VPrintdateTime: DateTime;
         ABC: Boolean;
+
 
     procedure SetPrintIDandPrintTime(UserID: Text; PrintDateTime: DateTime)
     begin

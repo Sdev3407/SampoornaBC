@@ -14,11 +14,12 @@ report 50065 "Delete Sales Order"
             //"Shortcut Dimension 1 Code" = FILTER('<>CATTLE'));
 
             trigger OnAfterGetRecord()
+
             begin
-                If "Sales Header"."Shortcut Dimension 1 Code" = 'CATTLE' then begin
-                    Days := 4;
-                end else begin
+                If "Sales Header"."Shortcut Dimension 1 Code" = 'FEED' then begin
                     Days := 0;
+                end else begin
+                    Days := 4;
                 end;
                 // Firstdate := CalcDate('-CM', WorkDate());
                 // if WorkDate() = CalcDate('-CM', WorkDate()) then begin
