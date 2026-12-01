@@ -53,7 +53,7 @@ pageextension 50007 GeneralLedgerEntriesExt extends "General Ledger Entries"
                 ApplicationArea = All;
 
             }
-            field("Entry Date"; Rec."Entry Date")
+            field("SystemCreatedAt"; Rec.SystemCreatedAt)
             {
                 ApplicationArea = All;
 

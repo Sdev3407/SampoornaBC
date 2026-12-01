@@ -4,12 +4,12 @@ pageextension 50144 VendorListExt extends "Vendor List"
     {
         addbefore(VendorDetailsFactBox)
         {
-            part(IncomingDocAttachFactBox; "Incoming Doc. Attach. FactBox")
-            {
-                ApplicationArea = All;
-                Caption = 'IncomingDocAttachFactBox';
-                ShowFilter = false;
-            }
+            // part(IncomingDocAttachFactBox; "Incoming Doc. Attach. FactBox")
+            // {
+            //     ApplicationArea = All;
+            //     Caption = 'IncomingDocAttachFactBox';
+            //     ShowFilter = false;
+            // }
         }
         addafter("Location Code")
         {

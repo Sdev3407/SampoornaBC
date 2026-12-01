@@ -148,6 +148,7 @@ tableextension 50011 ItemLedgerEntryExt extends "Item Ledger Entry"
             CalcFormula = lookup("Value Entry"."Document No." where("Item Ledger Entry Type" = field("Entry Type"),
                         "Item Ledger Entry No." = field("Entry No."),
                          "Document Type" = filter("Sales Credit Memo" | "Sales Invoice" | "Purchase INvoice" | "Purchase Credit Memo")));
+                        
         }
         field(50030; Consumption; Boolean)
         {
